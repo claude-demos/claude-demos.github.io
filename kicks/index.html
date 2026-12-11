@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOISE KICKS（架空の店のデモ）</title>
+<meta name="claude:search" content="架空のスニーカーと古着のセレクトショップ「NOISE KICKS」のホームページのデモ。スクロールするとスニーカーが回りながら入れ替わり、背景とネオンの文字の色が切り替わり、古着が四方に散らばって値札が付き、最後に店の案内になる。AIで作ったスクロールアニメーションのサイト見本。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b0b0d; --lime:#c6ff3d; --pink:#ff3d8b; --blue:#3d6bff;
+  --accent:var(--lime);
+  --latin:"Anton","Impact",sans-serif;
+  --jp:"Dela Gothic One","Hiragino Sans",sans-serif;
+  --sans:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ink)}
+body{color:#fff;font-family:var(--sans);font-weight:700;overflow-x:hidden}
+img{display:block;user-select:none;-webkit-user-drag:none}
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px 40px}
+.logo{font-family:var(--latin);font-size:30px;letter-spacing:.04em;color:var(--accent);transition:color .4s}
+nav{display:flex;gap:34px;font-size:15px;letter-spacing:.15em;align-items:center}
+.demo-tag{font-size:12px;border:1.5px solid #fff;border-radius:99px;padding:5px 12px;letter-spacing:.1em}
+
+/* HERO: product switch */
+#hero{height:420vh;position:relative}
+#hero .stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.bg{position:absolute;inset:0;clip-path:circle(0% at 50% 55%)}
+.bg:first-child{clip-path:circle(150% at 50% 55%)}
+#bg0{background:radial-gradient(circle at 50% 55%,#2b0b4d,#12041f 70%)}
+#bg1{background:radial-gradient(circle at 50% 55%,#00413f,#001a1a 70%)}
+#bg2{background:radial-gradient(circle at 50% 55%,#4a1a00,#1c0800 70%)}
+.giant{position:absolute;top:50%;left:0;white-space:nowrap;font-family:var(--latin);font-size:46vh;line-height:1;color:transparent;-webkit-text-stroke:2px var(--accent);opacity:.55;transform:translateY(-50%);will-change:transform;transition:-webkit-text-stroke-color .4s}
+.shoe{position:absolute;left:50%;top:54%;width:min(64vw,110vh);will-change:transform;z-index:3;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+.shoe img{width:100%}
+#shadow{position:absolute;left:50%;top:80%;width:40vw;height:5vh;border-radius:50%;background:radial-gradient(rgba(0,0,0,.7),transparent 70%);transform:translateX(-50%);z-index:2}
+.pinfo{position:absolute;left:5vw;bottom:8vh;z-index:5}
+.pinfo .code{font-family:var(--latin);font-size:3vh;letter-spacing:.2em;color:var(--accent)}
+.pinfo h1{font-family:var(--jp);font-weight:400;font-size:8vh;line-height:1.05;margin-top:.5vh}
+.pinfo .price{font-family:var(--latin);font-size:6vh;color:var(--accent);margin-top:.5vh}
+.pinfo .roll{height:8.4vh;overflow:hidden}
+.pinfo .roll>div{will-change:transform}
+.pinfo .roll h1{height:8.4vh}
+.counter{position:absolute;right:5vw;bottom:8vh;z-index:5;font-family:var(--latin);font-size:14vh;line-height:1;color:transparent;-webkit-text-stroke:2px #fff}
+.counter small{font-size:4vh;-webkit-text-stroke:0;color:#fff;margin-left:.6vw}
+.dots{position:absolute;right:5vw;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:5}
+.dots i{width:12px;height:12px;border-radius:50%;border:2px solid #fff}
+.dots i.on{background:var(--accent);border-color:var(--accent)}
+.hero-copy{position:absolute;left:50%;top:15vh;transform:translateX(-50%);z-index:5;text-align:center;font-family:var(--jp);font-weight:400;font-size:5.5vh;white-space:nowrap}
+.hero-copy span{color:var(--accent);transition:color .4s}
+
+/* MARQUEE */
+#marquee{background:var(--accent);color:var(--ink);overflow:hidden;padding:4vh 0;transform:rotate(-3deg) scale(1.08);margin:6vh 0;transition:background .4s}
+.row{display:flex;white-space:nowrap;font-family:var(--latin);font-size:13vw;line-height:1;will-change:transform}
+.row span{padding-right:3vw}
+.row.b{font-family:var(--jp);font-weight:400;font-size:9vw;color:transparent;-webkit-text-stroke:2px var(--ink)}
+
+/* VINTAGE grid explode */
+#vintage{height:300vh;position:relative}
+#vintage .stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.v-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--jp);font-weight:400;font-size:13vw;line-height:1;white-space:nowrap;text-align:center;z-index:1}
+.v-title small{display:block;font-family:var(--latin);font-size:2.6vw;color:var(--lime);letter-spacing:.3em;margin-bottom:2vh}
+.item{position:absolute;left:50%;top:50%;width:26vh;z-index:3;will-change:transform}
+.item img{width:100%;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
+.tag{position:absolute;left:62%;top:6%;background:var(--lime);color:var(--ink);font-family:var(--latin);font-size:3.4vh;padding:.6vh 1.4vh;border-radius:6px;white-space:nowrap;transform-origin:left center;box-shadow:4px 4px 0 var(--ink)}
+.tag b{display:block;font-family:var(--sans);font-size:1.6vh;font-weight:900;letter-spacing:.05em}
+
+/* CTA */
+#cta{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10vh 5vw;position:relative;overflow:hidden}
+#cta h2{font-family:var(--jp);font-weight:400;font-size:10vw;line-height:1.05}
+#cta h2 span{display:inline-block}
+#cta h2 em{font-style:normal;color:var(--pink)}
+#cta .info{display:flex;gap:6vw;margin-top:6vh;font-size:20px;letter-spacing:.12em}
+#cta .info b{display:block;font-family:var(--latin);font-weight:400;color:var(--lime);font-size:16px;letter-spacing:.3em;margin-bottom:8px}
+.btn{margin-top:7vh;display:inline-block;background:var(--lime);color:var(--ink);font-size:22px;letter-spacing:.2em;padding:24px 60px;border-radius:12px;text-decoration:none;box-shadow:8px 8px 0 var(--pink);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translate(-4px,-4px);box-shadow:12px 12px 0 var(--pink)}
+footer{padding:40px;text-align:center;font-size:13px;font-weight:500;opacity:.55;letter-spacing:.1em}
+
+@media(max-width:700px){
+  header{padding:16px 18px}
+  nav span:not(.demo-tag){display:none}
+  .shoe{width:112vw;top:48%}
+  #shadow{top:66%;width:70vw}
+  .hero-copy{font-size:7vw;top:13vh}
+  .pinfo{bottom:10vh}
+  .pinfo h1,.pinfo .roll,.pinfo .roll h1{font-size:9.5vw;height:12vw}
+  .pinfo .price{font-size:8vw}
+  .pinfo .code{font-size:14px}
+  .counter{font-size:14vw;bottom:auto;top:66vh}
+  .counter small{font-size:5vw}
+  .dots{top:auto;bottom:4vh;right:50%;transform:translateX(50%);flex-direction:row}
+  .v-title{font-size:20vw}
+  .v-title small{font-size:13px}
+  .item{width:40vw}
+  .tag{font-size:5vw}
+  .tag b{font-size:11px}
+  #cta h2{font-size:15vw}
+  #cta .info{flex-direction:column;gap:20px;font-size:16px}
+  .btn{font-size:17px;padding:20px 36px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">NOISE KICKS</div>
+  <nav><span>新作</span><span>古着</span><span>店舗</span><span class="demo-tag">DEMO 架空の店</span></nav>
+</header>
+
+<section id="hero">
+  <div class="stage">
+    <div class="bg" id="bg0"></div><div class="bg" id="bg1"></div><div class="bg" id="bg2"></div>
+    <div class="giant" id="giant">NOISE KICKS NOISE KICKS NOISE KICKS</div>
+    <div class="hero-copy" id="hcopy">足元から、<span>うるさく</span>いこう。</div>
+    <div id="shadow"></div>
+    <div class="shoe" id="s0"><img src="img/sneaker_lime.webp" alt=""></div>
+    <div class="shoe" id="s1"><img src="img/sneaker_pink.webp" alt=""></div>
+    <div class="shoe" id="s2"><img src="img/sneaker_blue.webp" alt=""></div>
+    <div class="pinfo">
+      <div class="code" id="code">NK-01 / NEW</div>
+      <div class="roll"><div id="names"><h1>ライム・ランナー</h1><h1>ピンク・ノイズ</h1><h1>コバルト・ブースト</h1></div></div>
+      <div class="price" id="price">¥18,800</div>
+    </div>
+    <div class="counter"><span id="cnt">01</span><small>/03</small></div>
+    <div class="dots"><i class="on"></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section id="marquee">
+  <div class="row a" id="ra"></div>
+  <div class="row b" id="rb"></div>
+</section>
+
+<section id="vintage">
+  <div class="stage">
+    <div class="v-title" id="vt"><small>VINTAGE</small>一点もの。</div>
+    <div class="item" data-x="-24" data-y="-22" data-r="-8"><img src="img/hoodie.webp" alt=""><div class="tag"><b>90s フーディー</b>¥6,900</div></div>
+    <div class="item" data-x="24" data-y="-20" data-r="6"><img src="img/jacket.webp" alt=""><div class="tag"><b>デニムジャケット</b>¥12,800</div></div>
+    <div class="item" data-x="-26" data-y="24" data-r="5"><img src="img/cap.webp" alt=""><div class="tag"><b>ウォッシュドキャップ</b>¥3,900</div></div>
+    <div class="item" data-x="26" data-y="22" data-r="-6"><img src="img/tee.webp" alt=""><div class="tag"><b>無地のビンテージT</b>¥4,500</div></div>
+  </div>
+</section>
+
+<section id="cta">
+  <h2 id="ctah"><span>裏</span><span>通</span><span>り</span><span>で、</span><br><span><em>待</em></span><span><em>っ</em></span><span><em>て</em></span><span><em>る</em></span><span>。</span></h2>
+  <div class="info">
+    <div><b>OPEN</b>12:00 — 20:00</div>
+    <div><b>BUY</b>古着の買取もしています</div>
+    <div><b>ACCESS</b>東京都 架空区 裏通り 3-3</div>
+  </div>
+  <a class="btn" href="#hero">入荷のお知らせを受け取る</a>
+</section>
+<footer>このサイトはAIで作ったデモです。店・商品・価格はすべて架空です</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const ease=t=>1-Math.pow(1-t,3), easeIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const back=t=>{const c=1.7;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+const seg=(p,a,b)=>clamp((p-a)/(b-a)), lerp=(a,b,t)=>a+(b-a)*t;
+const COLORS=['#c6ff3d','#ff3d8b','#3d6bff'];
+const P=[{code:'NK-01 / NEW',price:'¥18,800'},{code:'NK-02 / LIMITED',price:'¥21,400'},{code:'NK-03 / RESTOCK',price:'¥19,600'}];
+$('#ra').innerHTML='<span>'+'NEW IN — VINTAGE — KICKS — '.repeat(4)+'</span>';
+$('#rb').innerHTML='<span>'+'古着 — スニーカー — 一点もの — '.repeat(4)+'</span>';
+const shoes=[$('#s0'),$('#s1'),$('#s2')],bgs=[$('#bg0'),$('#bg1'),$('#bg2')],dots=$$('.dots i'),items=$$('.item');
+const mob=matchMedia('(max-width:700px)');
+let sy=scrollY,mx=0,my=0,smx=0,smy=0,t0=0,cur=-1;
+addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const secP=id=>{const el=$(id),r=el.getBoundingClientRect();return clamp(-r.top/(el.offsetHeight-innerHeight))};
+let intro=0; addEventListener('load',()=>{const st=performance.now();const f=n=>{intro=clamp((n-st)/1100);if(intro<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+
+function frame(){
+  t0++; sy=lerp(sy,scrollY,.12); smx=lerp(smx,mx,.06); smy=lerp(smy,my,.06);
+  const vh=innerHeight, hp=clamp(sy/($('#hero').offsetHeight-vh));
+  // 3 stages; switch around .30 and .63
+  const sw=[0,ease(seg(hp,.24,.40)),ease(seg(hp,.57,.73))];
+  const idx=sw[2]>.5?2:sw[1]>.5?1:0;
+  if(idx!==cur){cur=idx;document.documentElement.style.setProperty('--accent',COLORS[idx]);
+    $('#code').textContent=P[idx].code;$('#price').textContent=P[idx].price;$('#cnt').textContent='0'+(idx+1);
+    dots.forEach((d,i)=>d.classList.toggle('on',i===idx));}
+  bgs.forEach((b,i)=>{if(i)b.style.clipPath=`circle(${sw[i]*150}% at 50% 55%)`});
+  shoes.forEach((s,i)=>{
+    const inn=i===0?back(intro):sw[i], out=i<2?sw[i+1]:0;
+    const x=(1-inn)*90 - out*110, rot=(1-inn)*40 - out*-50 + Math.sin(t0/60+i)*2 - 8 + hp*30*(i===idx?1:0);
+    const sc=lerp(.5,1,inn)*(1-out*.4)*(1+Math.sin(t0/50)*.01);
+    s.style.opacity=(i===0?intro:clamp(inn*3))*(1-clamp(out*2));
+    s.style.transform=`translate(calc(-50% + ${x+smx*6}vw), calc(-50% + ${Math.sin(t0/45+i)*1.2+smy*4}vh)) rotate(${rot}deg) scale(${sc})`;
+  });
+  $('#names').style.transform=mob.matches?`translateY(${-(sw[1]+sw[2])*12}vw)`:`translateY(${-(sw[1]+sw[2])*8.4}vh)`;
+  $('#giant').style.transform=`translateY(-50%) translateX(${-hp*140-5}vw)`;
+  $('#hcopy').style.opacity=1-seg(hp,.1,.2);
+  // marquee
+  const mr=$('#marquee').getBoundingClientRect(),mp=(vh-mr.top)/(vh+mr.height);
+  $('#ra').style.transform=`translateX(${-10-mp*60}vw)`;
+  $('#rb').style.transform=`translateX(${-70+mp*60}vw)`;
+  // vintage: pile -> grid explode
+  const vp=secP('#vintage'), ex=ease(seg(vp,.05,.55));
+  items.forEach((it,i)=>{
+    const x=+it.dataset.x*ex, y=+it.dataset.y*ex, r=lerp((i-1.5)*14,+it.dataset.r,ex)+Math.sin(t0/40+i)*2;
+    const s=lerp(.6,1,ex)*(1+seg(vp,.85,1)*.3);
+    it.style.transform=`translate(calc(-50% + ${x}vw), calc(-50% + ${y}vh)) rotate(${r}deg) scale(${s})`;
+    it.style.opacity=1-seg(vp,.9,1);
+    const tg=back(seg(vp,.45+i*.07,.62+i*.07));
+    it.querySelector('.tag').style.transform=`scale(${tg}) rotate(${(1-tg)*-30+6}deg)`;
+  });
+  $('#vt').style.transform=`translate(-50%,-50%) scale(${lerp(.7,1.1,ease(seg(vp,0,.6)))})`;
+  $('#vt').style.opacity=seg(vp,0,.25);
+  // cta
+  const cr=$('#cta').getBoundingClientRect(),cp=clamp((vh-cr.top)/vh);
+  $$('#ctah span').forEach((s,i)=>{const t=back(seg(cp,.3+i*.05,.65+i*.04));s.style.transform=`translateY(${(1-t)*100}px) rotate(${(1-t)*(i%2?20:-20)}deg)`;s.style.opacity=clamp(t)});
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
